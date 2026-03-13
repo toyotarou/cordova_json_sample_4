@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="com.example.fund" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+    <name>FundApp</name>
+    <description>Sample Apache Cordova App</description>
+    <author email="dev@cordova.apache.org" href="https://cordova.apache.org">
+        Apache Cordova Team
+    </author>
+    <content src="index.html" />
+    <access origin="http://toyohide.work" />
+    <allow-intent href="http://*/*" />
+    <allow-intent href="https://*/*" />
+
+    <!-- [変更] Android で HTTP 通信を許可 -->
+    <!-- scheme=http: WebViewの配信をhttps://localhostからhttp://localhostに変更し、Mixed Content問題を根本解決 -->
+    <!-- usesCleartextTraffic: Android OS レベルで HTTP 通信を許可 -->
+    <platform name="android">
+        <preference name="scheme" value="http" />
+        <edit-config file="app/src/main/AndroidManifest.xml" target="/manifest/application" mode="merge">
+            <application xmlns:android="http://schemas.android.com/apk/res/android" android:usesCleartextTraffic="true" />
+        </edit-config>
+    </platform>
+
+    <!-- [変更] iOS で HTTP 通信を許可 -->
+    <!-- NSAllowsArbitraryLoads: iOSのATS(App Transport Security)を無効化し、http://APIへのアクセスを許可 -->
+    <platform name="ios">
+        <edit-config target="*-Info.plist" file="*-Info.plist" mode="merge">
+            <dict>
+                <key>NSAppTransportSecurity</key>
+                <dict>
+                    <key>NSAllowsArbitraryLoads</key>
+                    <true/>
+                </dict>
+            </dict>
+        </edit-config>
+    </platform>
+</widget>

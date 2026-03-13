@@ -1,0 +1,28 @@
+
+
+
+http://toyohide.work/BrainLog/api/getFund
+
+
+{
+    "data": [
+        {
+            "name": "eMAXIS　Slim　全世界株式（オール・カントリー）(三菱ＵＦＪアセットマネジメント)",
+            "relational_id": "111",
+            "record": [
+                {
+                    "date": "2024-09-24",
+                    "base_price": "24748",
+                    "compare_front": "+158円(+0.64％)",
+                    "yearly_return": "24.46％",
+                    "flag": "1"
+                },
+                {
+                    "date": "2024-09-25",
+                    "base_price": "24832",
+                    "compare_front": "+84円(+0.34％)",
+                    "yearly_return": "24.46％",
+                    "flag": "1"
+                },
+
+
