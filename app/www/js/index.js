@@ -28,6 +28,14 @@ function onDeviceReady() {
                     const btn = document.createElement('button');
                     btn.className = 'title-btn btn-' + label;
                     btn.textContent = label;
+
+                    if (label === 'page') {
+                        btn.addEventListener('click', () => {
+                            localStorage.setItem('selectedFund', JSON.stringify(fund));
+                            window.location.href = 'detail.html';
+                        });
+                    }
+
                     btnGroup.appendChild(btn);
                 });
 
