@@ -13,7 +13,27 @@ function onDeviceReady() {
             const list = document.getElementById('fund-list');
             sorted.forEach((fund) => {
                 const li = document.createElement('li');
-                li.textContent = fund.relational_id + ' : ' + fund.name;
+
+                const titleRow = document.createElement('div');
+                titleRow.className = 'title-row';
+
+                const titleText = document.createElement('span');
+                titleText.className = 'title-text';
+                titleText.textContent = fund.relational_id + ' : ' + fund.name;
+
+                const btnGroup = document.createElement('div');
+                btnGroup.className = 'btn-group';
+
+                ['page', 'dialog', 'bottom'].forEach((label) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'title-btn btn-' + label;
+                    btn.textContent = label;
+                    btnGroup.appendChild(btn);
+                });
+
+                titleRow.appendChild(titleText);
+                titleRow.appendChild(btnGroup);
+                li.appendChild(titleRow);
 
                 const sortedRecord = fund.record.slice().sort((a, b) =>
                     new Date(a.date) - new Date(b.date)

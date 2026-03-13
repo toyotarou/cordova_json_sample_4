@@ -119,6 +119,36 @@ h1 {
     margin-bottom: 100px;
 }
 
+.title-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.title-text {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.btn-group {
+    display: flex;
+    gap: 6px;
+}
+
+.title-btn {
+    padding: 4px 10px;
+    font-size: 11px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    color: #fff;
+}
+
+.btn-page   { background-color: #5a7fc1; }
+.btn-dialog { background-color: #27ae60; }
+.btn-bottom { background-color: #e67e22; }
+
 .record-table {
     border-collapse: collapse;
     margin-top: 4px;
