@@ -36,6 +36,12 @@ function onDeviceReady() {
                         });
                     }
 
+                    if (label === 'dialog') {
+                        btn.addEventListener('click', () => {
+                            openDialog(fund);
+                        });
+                    }
+
                     btnGroup.appendChild(btn);
                 });
 
@@ -106,4 +112,45 @@ function onDeviceReady() {
         .catch((err) => {
             console.error('fetchAll error:', err);
         });
+
+    document.getElementById('dialog-overlay').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) closeDialog();
+    });
+
+}
+
+function openDialog(fund) {
+    document.getElementById('dialog-title').textContent =
+        fund.relational_id + ' : ' + fund.name;
+
+    const table = document.getElementById('dialog-table');
+    table.innerHTML = '';
+
+    const sortedRecord = fund.record.slice().sort((a, b) =>
+        new Date(a.date) - new Date(b.date)
+    );
+
+    sortedRecord.forEach((rec) => {
+        const tr = document.createElement('tr');
+
+        const num = Number(rec.base_price);
+        const formattedPrice = !isNaN(num) && rec.base_price !== ''
+            ? num.toLocaleString()
+            : rec.base_price;
+
+        [rec.date, formattedPrice, rec.compare_front, rec.yearly_return].forEach((val) => {
+            const td = document.createElement('td');
+            td.textContent = val;
+            tr.appendChild(td);
+        });
+        table.appendChild(tr);
+    });
+
+    document.getElementById('dialog-overlay').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeDialog() {
+    document.getElementById('dialog-overlay').classList.add('hidden');
+    document.body.style.overflow = '';
 }
