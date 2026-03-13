@@ -42,6 +42,12 @@ function onDeviceReady() {
                         });
                     }
 
+                    if (label === 'bottom') {
+                        btn.addEventListener('click', () => {
+                            openBottomSheet(fund);
+                        });
+                    }
+
                     btnGroup.appendChild(btn);
                 });
 
@@ -117,6 +123,10 @@ function onDeviceReady() {
         if (e.target === e.currentTarget) closeDialog();
     });
 
+    document.getElementById('bottom-overlay').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) closeBottomSheet();
+    });
+
 }
 
 function openDialog(fund) {
@@ -153,4 +163,47 @@ function openDialog(fund) {
 function closeDialog() {
     document.getElementById('dialog-overlay').classList.add('hidden');
     document.body.style.overflow = '';
+}
+
+function openBottomSheet(fund) {
+    document.getElementById('bottom-title').textContent =
+        fund.relational_id + ' : ' + fund.name;
+
+    const table = document.getElementById('bottom-table');
+    table.innerHTML = '';
+
+    const sortedRecord = fund.record.slice().sort((a, b) =>
+        new Date(a.date) - new Date(b.date)
+    );
+
+    sortedRecord.forEach((rec) => {
+        const tr = document.createElement('tr');
+
+        const num = Number(rec.base_price);
+        const formattedPrice = !isNaN(num) && rec.base_price !== ''
+            ? num.toLocaleString()
+            : rec.base_price;
+
+        [rec.date, formattedPrice, rec.compare_front, rec.yearly_return].forEach((val) => {
+            const td = document.createElement('td');
+            td.textContent = val;
+            tr.appendChild(td);
+        });
+        table.appendChild(tr);
+    });
+
+    const overlay = document.getElementById('bottom-overlay');
+    overlay.classList.remove('hidden');
+    overlay.classList.remove('closing');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeBottomSheet() {
+    const overlay = document.getElementById('bottom-overlay');
+    overlay.classList.add('closing');
+    overlay.addEventListener('animationend', () => {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('closing');
+        document.body.style.overflow = '';
+    }, { once: true });
 }
